@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>黑白熊｜設計師・插畫師作品集</title>
+  <meta name="description" content="黑白熊的個人作品集，收錄原創角色插畫、專題視覺與標準字設計、3D 空間建模與實體周邊企劃。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <!-- 1. 頂部導覽列 -->
+    <header class="site-header" id="top">
+      <div class="nav-pill">
+        <a href="#top" class="brand" aria-label="黑白熊首頁">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">黑白熊</span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="切換選單" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="nav-links" id="navLinks" aria-label="主導覽">
+          <a href="#works">作品</a>
+          <a href="#about">關於我</a>
+          <a href="#contact">聯絡</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- 2. 首屏自我介紹 & 互動切換區（首頁 › 自我介紹 › 作品） -->
+      <section class="hero-card" aria-label="首屏介紹">
+        <div class="hero-tabs" role="tablist" aria-label="首屏內容切換">
+          <button class="hero-tab" role="tab" aria-selected="false" data-hero="home" type="button">首頁</button>
+          <span class="tab-sep" aria-hidden="true">›</span>
+          <button class="hero-tab is-active" role="tab" aria-selected="true" data-hero="intro" type="button">自我介紹</button>
+          <span class="tab-sep" aria-hidden="true">›</span>
+          <button class="hero-tab" role="tab" aria-selected="false" data-hero="showcase" type="button">作品</button>
+        </div>
+
+        <!-- 面板 A：首頁（專題介紹、內文） -->
+        <div class="hero-panel" id="hero-home" role="tabpanel" hidden>
+          <div class="hero-split">
+            <div class="hero-copy">
+              <p class="eyebrow">專題介紹 · CAPSTONE PROJECT</p>
+              <h1 class="hero-title">祝您服刑愉快</h1>
+              <p class="hero-subtitle">Enjoy Your Term: The Infinite Cage</p>
+              <p class="hero-desc">
+                以鳥籠、齒輪與視錯覺幾何構築超現實的規訓空間，探討秩序與自由之間的張力。從中文標準字設計、一審／二審主視覺海報到展場大型展板，完整建構一致的敘事世界觀。
+              </p>
+              <div class="hero-actions">
+                <button class="btn-primary" type="button" data-filter-jump="專題">查看專題作品</button>
+                <a class="btn-ghost" href="#works">瀏覽全部作品</a>
+              </div>
+            </div>
+            <div class="hero-media" data-open-id="project-poster-2">
+              <img src="專題/二審A4_DM _第十三組_祝您服刑愉快.png" alt="祝您服刑愉快 二審主視覺海報" />
+              <span class="media-badge">點擊看大圖</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 面板 B：自我介紹（大標題＋簡介＋瀏覽作品按鈕） -->
+        <div class="hero-panel is-active" id="hero-intro" role="tabpanel">
+          <div class="hero-split">
+            <div class="hero-copy">
+              <p class="eyebrow">設計師 · 插畫師</p>
+              <h1 class="hero-title">黑白熊</h1>
+              <p class="hero-desc">
+                專注於原創角色插畫、品牌標準字與 3D 空間建模，以俐落筆觸與鮮明敘事感，將日常靈感化為平面與立體兼具的視覺作品。
+              </p>
+              <div class="hero-actions">
+                <a class="btn-primary" href="#works">瀏覽作品</a>
+                <a class="btn-ghost" href="#contact">聯絡合作</a>
+              </div>
+            </div>
+            <div class="hero-media" data-open-id="kuro-01">
+              <img src="黑團01.jpg" alt="黑白熊原創角色插畫：新年獅頭黑團" />
+              <span class="media-badge">代表插畫</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 面板 C：作品（自動輪播圖片） -->
+        <div class="hero-panel" id="hero-showcase" role="tabpanel" hidden>
+          <div class="hero-slideshow" id="heroSlideshow">
+            <div class="slideshow-stage" id="slideshowStage"></div>
+            <div class="slideshow-bar">
+              <div class="slideshow-caption">
+                <span class="slideshow-tag" id="slideshowTag"></span>
+                <strong id="slideshowTitle"></strong>
+              </div>
+              <div class="slideshow-controls">
+                <div class="slideshow-dots" id="slideshowDots" aria-label="輪播頁數"></div>
+                <button class="icon-btn" id="slidePrev" type="button" aria-label="上一張">←</button>
+                <button class="icon-btn" id="slideNext" type="button" aria-label="下一張">→</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 精選作品區（分類膠囊＋3欄卡片） -->
+      <section class="section" id="works" aria-label="精選作品區">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">SELECTED WORKS</p>
+            <h2 class="section-title">精選作品</h2>
+          </div>
+          <p class="section-count" id="worksCount"></p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="作品分類篩選">
+          <button class="filter-pill is-active" type="button" data-filter="全部">全部</button>
+          <button class="filter-pill" type="button" data-filter="專題">專題</button>
+          <button class="filter-pill" type="button" data-filter="黑糰">黑糰</button>
+          <button class="filter-pill" type="button" data-filter="3D">3D</button>
+          <button class="filter-pill" type="button" data-filter="其他">其他</button>
+        </div>
+
+        <div class="works-grid" id="worksGrid"></div>
+      </section>
+
+      <!-- 4. 2D動畫展示區 -->
+      <section class="section" aria-label="2D動畫展示">
+        <div class="motion-card">
+          <div class="motion-header">
+            <div>
+              <p class="section-kicker">2D MOTION SHOWCASE</p>
+              <h2 class="motion-title">2D動畫</h2>
+            </div>
+            <div class="motion-controls">
+              <button class="motion-mode-btn is-active" type="button" data-motion="character">節慶角色動態</button>
+              <button class="motion-mode-btn" type="button" data-motion="typo">標準字律動</button>
+              <button class="motion-toggle-btn" id="motionToggle" type="button" aria-pressed="false">暫停播放</button>
+            </div>
+          </div>
+
+          <div class="motion-stage" id="motionStage" data-mode="character">
+            <!-- Scene 1: Character motion -->
+            <div class="motion-scene is-visible" id="motionCharacter">
+              <div class="motion-frame-layer layer-bg"></div>
+              <div class="motion-card-float float-left" data-open-id="kuro-01">
+                <img src="黑團01.jpg" alt="黑團新年賀卡動態展示" />
+              </div>
+              <div class="motion-card-float float-right" data-open-id="kuro-02">
+                <img src="黑團02.jpg" alt="黑團聖誕賀卡動態展示" />
+              </div>
+              <div class="motion-sparkle s1" aria-hidden="true">✦</div>
+              <div class="motion-sparkle s2" aria-hidden="true">✦</div>
+              <div class="motion-sparkle s3" aria-hidden="true">●</div>
+            </div>
+
+            <!-- Scene 2: Kinetic typography -->
+            <div class="motion-scene" id="motionTypo">
+              <div class="typo-marquee">
+                <img src="專題/標準字設計.png" alt="祝您服刑愉快 標準字動態展示" />
+              </div>
+            </div>
+          </div>
+          <p class="motion-caption">點擊畫面卡片可放大檢視細節，或切換上方動態模式預覽不同作品節奏。</p>
+        </div>
+      </section>
+
+      <!-- 5. 碰觸縮放大小 圖片（2欄大型互動卡片） -->
+      <section class="section" aria-label="碰觸縮放大小圖片">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">HOVER &amp; TOUCH ZOOM</p>
+            <h2 class="section-title">細節聚焦</h2>
+          </div>
+          <p class="section-hint">移動游標或點擊可放大細節</p>
+        </div>
+
+        <div class="zoom-grid" id="zoomGrid"></div>
+      </section>
+
+      <!-- 6. 滑動和自動滾動 圖片（自動滾動橫向畫廊） -->
+      <section class="section" aria-label="滑動和自動滾動圖片">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">CONTINUOUS GALLERY</p>
+            <h2 class="section-title">創作巡覽</h2>
+          </div>
+          <p class="section-hint">可左右拖曳滑動，懸停自動暫停</p>
+        </div>
+
+        <div class="carousel-viewport" id="carouselViewport">
+          <div class="carousel-track" id="carouselTrack"></div>
+        </div>
+      </section>
+
+      <!-- 7. 關於我與聯絡方式 -->
+      <section class="section info-section" id="about" aria-label="關於我與聯絡方式">
+        <div class="info-grid">
+          <div class="info-card">
+            <p class="section-kicker">ABOUT ME</p>
+            <h2 class="info-title">關於黑白熊</h2>
+            <p class="info-text">
+              我是黑白熊，一名跨足平面設計、角色插畫與 3D 空間建模的創作者。喜歡在嚴謹的視覺結構中加入帶有故事感的手繪角色與反差情緒，讓每一件作品都能在畫面之外留下餘韻。
+            </p>
+            <div class="skill-tags">
+              <span>角色插畫</span>
+              <span>標準字與主視覺</span>
+              <span>3D 空間建模</span>
+              <span>文創周邊企劃</span>
+            </div>
+          </div>
+
+          <div class="info-card" id="contact">
+            <p class="section-kicker">CONTACT</p>
+            <h2 class="info-title">聯絡方式</h2>
+            <p class="info-text">
+              歡迎插畫委託、視覺設計、展覽聯名或各類創作交流合作，請透過電子郵件或社群平台與我聯繫。
+            </p>
+            <div class="contact-list">
+              <div class="contact-email-row">
+                <a class="contact-link primary" href="mailto:hello@heibaixiong.design">hello@heibaixiong.design</a>
+                <button class="copy-btn" id="copyEmailBtn" type="button" data-email="hello@heibaixiong.design">複製信箱</button>
+              </div>
+              <div class="social-links">
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+                <a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer">Behance ↗</a>
+                <a href="https://www.artstation.com/" target="_blank" rel="noopener noreferrer">ArtStation ↗</a>
+                <a href="https://www.threads.net/" target="_blank" rel="noopener noreferrer">Threads ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 尾頁 -->
+    <footer class="site-footer">
+      <div class="footer-pill">
+        <span>© 2026 黑白熊 · 設計師與插畫師作品集</span>
+        <a href="#top" class="back-top">回到頂部 ↑</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 燈箱：點擊卡片看大圖與說明 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-dialog">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="關閉預覽">✕</button>
+      <div class="lightbox-media" id="lightboxMedia">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <div class="lightbox-body">
+        <div class="lightbox-meta">
+          <span class="lightbox-cat" id="lightboxCat"></span>
+          <span class="lightbox-index" id="lightboxIndex"></span>
+        </div>
+        <h3 class="lightbox-title" id="lightboxTitle"></h3>
+        <p class="lightbox-desc" id="lightboxDesc"></p>
+        <div class="lightbox-nav">
+          <button class="icon-btn" id="lightboxPrev" type="button" aria-label="上一件作品">← 上一件</button>
+          <button class="icon-btn" id="lightboxNext" type="button" aria-label="下一件作品">下一件 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
